@@ -49,4 +49,4 @@ b += """<style>.hd{font-size:21px;color:var(--nv);margin:22px 0 10px}.rs{display
 page("/araa/", "آراء الطلاب ونتائجهم – أ. ضياء رزق مدرب القدرات اللفظي",
      "نتائج حقيقية لطلاب أ. ضياء رزق في اختبار القدرات (100 من 100 في اللفظي)، وآراء الطلاب وأولياء الأمور.",
      [("الرئيسية", "/"), ("آراء الطلاب", "/araa/")], b)
-urls.append("/araa/")
+urls.append("/araa/"); exec(open("tools/about.py", encoding="utf-8").read())
