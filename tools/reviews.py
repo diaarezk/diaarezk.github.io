@@ -1,6 +1,6 @@
 # Testimonials & results page (/araa/). Runs inside build.py (uses page, urls, e, WA, B).
 import base64 as _b64, subprocess as _sp, urllib.request as _ur
-os.makedirs("img", exist_ok=True)
+os.makedirs("img", exist_ok=True); [open("img/" + _n + ".jpg", "wb").write(_b64.b64decode(open("tools/" + _n + ".b64").read().strip())) for _n in ("r1", "r2") if os.path.exists("tools/" + _n + ".b64")]
 if os.path.exists("tools/r2.b64"):
     open("img/r2.jpg", "wb").write(_b64.b64decode(open("tools/r2.b64").read().strip()))
 if not os.path.exists("img/r1.jpg"):
