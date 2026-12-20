@@ -114,7 +114,7 @@ html{scroll-behavior:smooth}
 .sh-tl{margin-inline-start:10px;font-size:11px;color:var(--mut)}
 .sh-tin{width:100%;border:2px solid var(--bd);background:var(--card);color:var(--ink);border-radius:14px;padding:10px;font:600 14px/1.7 Cairo,Tahoma,sans-serif}
 .sh-pbt{white-space:pre-line}
-</style><link rel="canonical" href="https://diaarezk.github.io/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="اختبارات القدرات اللفظي – سَهلة"><meta property="og:description" content="اختبارات القدرات – القسم اللفظي مع شرح فيديو لكل قسم. أ. ضياء رزق – سَهلة"><meta property="og:url" content="https://diaarezk.github.io/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "ضياء رزق", "jobTitle": "معلم القدرات اللفظي", "address": {"@type": "PostalAddress", "addressLocality": "مكة المكرمة", "addressCountry": "SA"}, "telephone": "+966580533143", "url": "https://diaarezk.github.io/"}</script><link rel="canonical" href="https://diaarezk.github.io/">
+</style><meta property="og:type" content="website"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="اختبارات القدرات اللفظي – سَهلة"><meta property="og:description" content="اختبارات القدرات – القسم اللفظي مع شرح فيديو لكل قسم. أ. ضياء رزق – سَهلة"><meta property="og:url" content="https://diaarezk.github.io/"><link rel="canonical" href="https://diaarezk.github.io/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"https://diaarezk.github.io/#person","name":"ضياء رزق","alternateName":["ضياء محمود رزق","أ. ضياء رزق","Diaa Rizk"],"jobTitle":"مدرب قدرات لفظي","image":"https://diaarezk.github.io/teacher.jpg","knowsAbout":["اختبار القدرات العامة","القدرات اللفظي","التناظر اللفظي","إكمال الجمل","الخطأ السياقي","استيعاب المقروء","المفردة الشاذة"],"telephone":"+966580533143","url":"https://diaarezk.github.io/","address":{"@type":"PostalAddress","addressLocality":"مكة المكرمة","streetAddress":"حي الشوقية","addressCountry":"SA"},"sameAs":["https://www.youtube.com/@ضياء-رزق","https://github.com/diaarezk"]},
@@ -126,7 +126,7 @@ html{scroll-behavior:smooth}
 ]}
 ]}
 </script>
-</head><body>
+<meta property="og:image" content="https://diaarezk.github.io/teacher.jpg"></head><body>
 <div class="sh" id="app"><main style="max-width:720px;margin:0 auto;padding:24px 16px;font-family:Cairo,Tahoma,sans-serif;line-height:1.9"><h1>سَهلة – اختبارات القدرات اللفظي</h1><p>اختبارات القدرات – القسم اللفظي مع تصحيح فوري وشرح بالفيديو لكل قسم.</p><section id="about-static"><h2>عن المعلّم</h2><h3>أ. ضياء رزق</h3><p>معلم القدرات اللفظي في مكة المكرمة</p><p>أشرح القسم اللفظي من اختبار القدرات بأسلوب مبسّط يركّز على فهم الفكرة قبل الحل: التناظر اللفظي، إكمال الجمل، الخطأ السياقي، استيعاب المقروء، والمفردة الشاذة.</p><p>أدرّس الطلاب والطالبات فرديًا أو في مجموعات صغيرة، حضوريًا في مكة أو أونلاين، مع اختبارات إلكترونية وشروحات فيديو ومتابعة لأخطاء كل طالب.</p></section><section id="contact-static"><h2>تواصل معنا</h2><p>للاستفسار والتسجيل تواصل مع أ. ضياء رزق عبر واتساب: <a href="https://wa.me/966580533143">0580533143</a></p></section><noscript><p>يتطلب الموقع تفعيل JavaScript لتشغيل الاختبارات.</p></noscript></main></div>
 <script>
 const AL=["أ","ب","ج","د"],GR=[[1,50],[51,100],[101,150],[151,200],[201,252]];
@@ -196,4 +196,4 @@ function pick(i,j){if(picked[i]!=null)return;picked[i]=j;render();if(Object.keys
 function fin(){const p=Math.round(score()*100/S[cur].length);if(best[cur]==null||p>best[cur]){best[cur]=p;save()}render(true);}
 (function(){var tm=null;function st(e){var t=e.target&&e.target.closest&&e.target.closest('.lp-brand,.sh-top h1');if(!t)return;clearTimeout(tm);tm=setTimeout(function(){tpanel()},900)}function en(){clearTimeout(tm)}document.addEventListener('touchstart',st,{passive:true});document.addEventListener('mousedown',st);['touchend','touchmove','touchcancel','mouseup','mouseleave'].forEach(function(n){document.addEventListener(n,en,{passive:true})})})();
 Promise.all([fetch("questions.json").then(r=>r.json()),fetch("videos.json").then(r=>r.json())]).then(([q,v])=>{S=q.sections;P=q.passages;V=v;NS=Object.keys(S).map(Number).sort((a,b)=>a-b);addEventListener('popstate',()=>{location.hash==='#teacher'?tpanel():location.hash==='#tests'?home():landing()});location.hash==='#teacher'?tpanel():location.hash==='#tests'?home():landing()}).catch(e=>{$("app").innerHTML='<div class="sh-wrap">تعذر تحميل الملفات. افتح الموقع من رابط الاستضافة وليس من الملف مباشرة.</div>'});
-</script><script src="app2.js?v=1"></script></body></html>
+</script><script src="app2.js?v=2"></script></body></html>
