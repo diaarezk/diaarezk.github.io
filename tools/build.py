@@ -173,7 +173,7 @@ details{margin-top:6px;background:#fbf9f4;border-radius:12px;padding:6px 12px}su
 .fl{position:fixed;bottom:16px;left:16px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 6px 20px #0004}
 """)
 
-# sitemap
+exec(open("tools/reviews.py", encoding="utf-8").read())  # sitemap below
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join("<url><loc>" + B + u + "</loc><lastmod>" + TODAY + "</lastmod></url>\n" for u in urls) + "</urlset>\n"
 open("sitemap.xml", "w", encoding="utf-8").write(sm)
@@ -184,6 +184,6 @@ c = re.findall(r'<link rel="canonical"[^>]*>', ix)
 if len(c) > 1: ix = ix.replace(c[0], "", 1)
 ix = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "Person".*?</script>', "", ix, flags=re.S)
 if 'og:image' not in ix: ix = ix.replace("</head>", '<meta property="og:image" content="' + B + '/teacher.jpg"></head>', 1)
-ix = re.sub(r"app2\.js\?v=\d+", "app2.js?v=2", ix)
+ix = re.sub(r"app2\.js\?v=\d+", "app2.js?v=3", ix)
 open("index.html", "w", encoding="utf-8").write(ix)
 print("pages:", len(urls))
