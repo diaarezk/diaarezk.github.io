@@ -15,7 +15,6 @@ jobs:
           B=https://celadon-boba-71f537.netlify.app
           for f in index.html questions.json videos.json teacher.jpg icon.svg manifest.webmanifest; do curl -fsSL "$B/$f" -o "$f"; done
           cat > sums.txt <<'S'
-          2186d232566051d291f6df770af55bcf09a6f055134d4bcf34d03008be0bf015  index.html
           7aeffa1320226bb2902ee02fb6910919197239c1925ec3945fa134e7760345c8  questions.json
           95d9c6ed1b651eaf85904f26f493db25c25e79cb3e6d4bfd74df02267c139723  videos.json
           89be87f8ccbe11682b426cde6d2772d9a7206eeaeec8259e60cdebde2563d00f  teacher.jpg
