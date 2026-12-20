@@ -69,7 +69,7 @@ def page(path, title, desc, crumbs, body):
          '<section class="cta w"><h2>تحتاج تدريبًا يرفع درجتك في اللفظي؟</h2><p>حصص خاصة ومجموعات مع أ. ضياء رزق – حضوري في مكة المكرمة وأونلاين لكل المملكة.</p>'
          '<a class="bt wa" href="' + e(WA) + '" target="_blank" rel="noopener">احجز عبر واتساب</a></section>'
          '<footer class="ft"><div class="w">أ. ضياء رزق — مدرب القدرات اللفظي • مكة المكرمة • واتساب <a href="' + e(WA) +
-         '">0580533143</a><br><a href="/">سَهلة: اختبارات القدرات اللفظي المجانية</a></div></footer>'
+         '">0580533143</a><br><a href="/">سَهلة: اختبارات القدرات اللفظي المجانية</a> • <a href="/about/">عن أ. ضياء رزق</a></div></footer>'
          '<a class="fl" href="' + e(WA) + '" target="_blank" rel="noopener" aria-label="واتساب">✆</a></body></html>')
     d = path.strip("/")
     os.makedirs(d, exist_ok=True)
