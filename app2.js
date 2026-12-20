@@ -1,5 +1,5 @@
 /* ضياء رزق – سَهلة | landing + question search */
-(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="theme.css?v=2";document.head.appendChild(l)})();
+(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="theme.css?v=2";document.head.appendChild(l);var m=document.createElement("script");m.src="mock.js?v=1";document.head.appendChild(m)})();
 var WA="966580533143",WAL="https://wa.me/"+WA+"?text="+encodeURIComponent("السلام عليكم أستاذ ضياء، أرغب في معرفة تفاصيل حصص القدرات اللفظي.");
 function nz(s){return String(s).replace(/[ً-ْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase()}
 var IDX=null;
