@@ -1,0 +1,51 @@
+name: import-sahla
+on:
+  push:
+    paths: ['.github/workflows/import-sahla.yml', 'seo-head.html']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download live Sahla files
+        run: |
+          B=https://celadon-boba-71f537.netlify.app
+          for f in index.html questions.json videos.json teacher.jpg icon.svg manifest.webmanifest; do curl -fsSL "$B/$f" -o "$f"; done
+          cat > sums.txt <<'S'
+          2186d232566051d291f6df770af55bcf09a6f055134d4bcf34d03008be0bf015  index.html
+          7aeffa1320226bb2902ee02fb6910919197239c1925ec3945fa134e7760345c8  questions.json
+          95d9c6ed1b651eaf85904f26f493db25c25e79cb3e6d4bfd74df02267c139723  videos.json
+          89be87f8ccbe11682b426cde6d2772d9a7206eeaeec8259e60cdebde2563d00f  teacher.jpg
+          cbafc25e2545cd5d2c5305d4868f9a7b64e3bdc5b7a3003899ba0dc943fd4fd3  icon.svg
+          1a7dfc5785036f16b542604fc39a0562bbce9df90008391fd9e5a967cd3ba371  manifest.webmanifest
+          S
+          sed -i 's/^ *//' sums.txt
+          sha256sum -c sums.txt
+          rm sums.txt
+      - name: add SEO and new address
+        run: |
+          python3 - <<'P'
+          import re
+          s=open('index.html',encoding='utf-8').read()
+          head=open('seo-head.html',encoding='utf-8').read()
+          s=re.sub(r'<title>.*?</title>','<title>ضياء رزق | مدرب قدرات لفظي في مكة وأونلاين – اختبارات سَهلة</title>',s,1,flags=re.S)
+          s=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="الأستاذ ضياء رزق مدرب قدرات لفظي في مكة المكرمة وأونلاين لكل مدن السعودية. اختبارات سَهلة المجانية للقسم اللفظي مع تصحيح فوري وشرح فيديو لكل قسم. واتساب 0580533143">',s,1)
+          s=s.replace('https://celadon-boba-71f537.netlify.app','https://diaarezk.github.io')
+          s=s.replace('</head>',head+'</head>',1)
+          open('index.html','w',encoding='utf-8').write(s)
+          P
+          printf 'User-agent: *\nAllow: /\nSitemap: https://diaarezk.github.io/sitemap.xml\n' > robots.txt
+          printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://diaarezk.github.io/</loc></url></urlset>\n' > sitemap.xml
+          sed -i "s#https://celadon-boba-71f537.netlify.app/#https://diaarezk.github.io/#" llms.txt
+          touch .nojekyll
+          grep -c "diaarezk.github.io" index.html
+      - name: commit
+        run: |
+          git config user.name diaarezk
+          git config user.email diaarezk@users.noreply.github.com
+          git add -A
+          git commit -m "Move Sahla to diaarezk.github.io" || echo nothing
+          git push
