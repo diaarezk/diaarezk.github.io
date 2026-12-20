@@ -9,6 +9,7 @@ body{background:var(--sd)}
 .sh-tab.on{background:var(--nv)!important;border-color:var(--nv)!important}
 .sh-no{background:var(--nv)!important}
 .sh-q.hit{outline:3px solid var(--gd);outline-offset:3px}
+.sh .sq-it{color:#14213d!important;background:#fff}.sh .sq-it small{color:#0f766e}
 /* landing */
 .dz{max-width:1040px;margin:0 auto;padding:0 18px}
 .dz-nav{position:sticky;top:0;z-index:30;background:rgba(20,33,61,.97);backdrop-filter:blur(6px)}
