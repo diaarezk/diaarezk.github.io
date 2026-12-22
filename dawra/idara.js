@@ -1,6 +1,8 @@
 (function () {
   var D = window.DR, k = document.getElementById('ak'), b = document.getElementById('ab'), out = document.getElementById('ar');
-  k.value = D.ls('dr_admin') || '';
+  var hk = decodeURIComponent(location.hash.slice(1)).trim();
+  if (hk) D.ls('dr_admin', hk);
+  k.value = hk || D.ls('dr_admin') || '';
   function td(t, w) { return '<td style="padding:6px;border-bottom:1px solid #eee;' + (w ? 'font-weight:700' : '') + '">' + t + '</td>'; }
   b.onclick = function () {
     var key = k.value.trim(); if (!key) return;
