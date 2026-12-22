@@ -58,4 +58,4 @@ for f in glob.glob('dawra/*.html') + ['mustawa/index.html']:
         open(f, 'w', encoding='utf-8').write(h)
 for j in ('gate.js', 'idara.js'):
     open('dawra/' + j, 'w', encoding='utf-8').write(open('tools/' + j, encoding='utf-8').read())
-print('portal built')
+print('portal built'); exec(open('tools/fix_sa.py', encoding='utf-8').read())
