@@ -29,3 +29,14 @@
   };
   if (k.value) b.click();
 })();
+
+(function () {
+  var D = window.DR, o = document.getElementById('tr'), k = D && D.ls('dr_admin');
+  if (!o) return; if (!k) { o.textContent = 'اكتب مفتاح الإدارة تحت وهيظهروا.'; return; }
+  D.call({ action: 'trials', key: k }, function (d) {
+    if (!d.ok) { o.textContent = 'مفيش بيانات أو المفتاح غلط.'; return; }
+    var h = '<p>عدد المسجلين: <b>' + d.rows.length + '</b></p><table style="border-collapse:collapse;font-size:14px;min-width:100%"><tr><td><b>الاسم</b></td><td><b>الواتساب</b></td><td><b>المرحلة</b></td></tr>';
+    d.rows.forEach(function (r) { var w = String(r[2]).replace(/^0/, '966'); h += '<tr><td style="padding:6px;border-bottom:1px solid #eee">' + D.esc(r[1]) + '</td><td style="padding:6px;border-bottom:1px solid #eee"><a href="https://wa.me/' + D.esc(w) + '">' + D.esc(r[2]) + '</a></td><td style="padding:6px;border-bottom:1px solid #eee">' + D.esc(r[3]) + '</td></tr>'; });
+    o.innerHTML = h + '</table>';
+  });
+})();

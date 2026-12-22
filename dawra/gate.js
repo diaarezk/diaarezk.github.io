@@ -26,7 +26,7 @@
     ev.stopPropagation(); ev.preventDefault();
     var w = document.getElementById('miss');
     if (!w) { w = document.createElement('p'); w.id = 'miss'; w.style.cssText = 'color:#b33;font-weight:700;text-align:center'; go.parentNode.insertBefore(w, go); }
-    w.textContent = 'فاضل ' + miss.length + ' سؤال ما حلّيتهمش (عليهم إطار أحمر). لازم تحلّهم الأول وبعدين تضغط «تسليم».';
+    w.textContent = 'باقي ' + miss.length + ' سؤال ما جاوبت عليها (عليها إطار أحمر). جاوب عليها أولًا ثم اضغط «تسليم».';
     miss[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, true);
   var code = ls('dr_code'), nm = ls('dr_name');
