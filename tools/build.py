@@ -186,4 +186,4 @@ ix = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.
 if 'og:image' not in ix: ix = ix.replace("</head>", '<meta property="og:image" content="' + B + '/teacher.jpg"></head>', 1)
 ix = re.sub(r"app2\.js\?v=\d+", "app2.js?v=4", ix); exec(open("tools/fix.py", encoding="utf-8").read())
 open("index.html", "w", encoding="utf-8").write(ix)
-print("pages:", len(urls))
+print("pages:", len(urls)); exec(open("tools/dawra.py", encoding="utf-8").read())
