@@ -5,7 +5,7 @@ TWA = 'https://wa.me/966580533143?text=' + 'السلام عليكم، أبغى �
 MWA2 = 'https://wa.me/966580533143?text=' + 'السلام عليكم، أبغى أحجز حصة خاصة قدرات لفظي'.replace(' ', '%20')
 sch = ''.join(f'<li><b>{s["d"]} {nice(s["dt"])}</b>: {e(s["t"])}</li>' for s in D)
 LP = f'''<header><h1>دورة إتقان القدرات اللفظي في شهر</h1><p>8 حصص أونلاين مباشرة مع أ. ضياء رزق · السبت والثلاثاء 8:00 – 9:30 مساءً بتوقيت مكة · تبدأ السبت 2 يناير 2027</p></header><main>
-<div class="c" style="border:2px solid #c9a227;text-align:center"><div class="g" style="font-size:15px">قبل ما تقرر</div><h2>حصة تجريبية مجانية</h2><p>الثلاثاء 29 ديسمبر · 8:00 مساءً · 45 دقيقة على Zoom<br>نشرح فيها التناظر اللفظي ونحل أسئلة مع بعض، وتشوف طريقة الشرح بنفسك.</p><a class="btn" href="{TWA}">احجز مكانك في الحصة التجريبية</a></div>
+<div class="c" style="border:2px solid #c9a227;text-align:center"><div class="g" style="font-size:15px">قبل ما تقرر</div><h2>حصة تجريبية مجانية</h2><p>الثلاثاء 29 ديسمبر · 8:00 مساءً · 45 دقيقة على Zoom<br>نشرح فيها التناظر اللفظي ونحل أسئلة مع بعض، وتشوف طريقة الشرح بنفسك.</p><form id="tf" style="max-width:360px;margin:8px auto 0;text-align:right"><input name="tn" placeholder="الاسم" required style="width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:4px 0;border:1px solid #ccd;border-radius:10px"><input name="tp" type="tel" inputmode="tel" placeholder="رقم الواتساب (05xxxxxxxx)" required style="width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:4px 0;border:1px solid #ccd;border-radius:10px" dir="ltr"><select name="tg" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:4px 0;border:1px solid #ccd;border-radius:10px"><option>ثالث ثانوي</option><option>ثاني ثانوي</option><option>خريج</option><option>جامعي</option><option>أخرى</option></select><button class="btn" style="width:100%;border:0;cursor:pointer;font:inherit">سجّل في الحصة التجريبية</button></form><p id="tm" style="font-weight:700"></p><p style="font-size:14px">أو <a href="{TWA}">سجّل على الواتساب</a></p></div>
 <div class="c"><h2>ليش هذي الدورة؟</h2><ul><li><b>700 سؤال محلول</b> من الأقسام الأكثر تكرارًا</li><li><b>واجب إلكتروني بعد كل حصة</b> يتصحح فورًا، والمدرب يتابع نتائجك</li><li><b>50 فكرة متكررة في استيعاب المقروء</b> نشرحها فكرة فكرة</li><li><b>اختبار قبلي وبعدي</b> يوضح لك تحسّنك بالأرقام</li><li><b>صفحة خاصة لك بكود</b>: ملفات الدورة والواجبات ورابط الحصة في مكان واحد</li><li>كتيب المتدرب PDF وشهادة إتمام</li></ul></div>
 <div class="c"><h2>جدول الحصص</h2><ol>{sch}</ol></div>
 <div class="c"><h2>نتائج طلاب سابقين</h2><ul><li>قدرات محوسب: لفظي 100 · كمي 100</li><li>قدرات علمي 2024: لفظي 95.6 · الكلية 98</li></ul><a href="/araa/">شوف النتائج وفيديوهات آراء الطلاب وأولياء الأمور</a></div>
@@ -13,6 +13,24 @@ LP = f'''<header><h1>دورة إتقان القدرات اللفظي في شهر
 <div class="c"><h2>عن المدرب</h2><p>أ. ضياء رزق، خريج دار العلوم بخبرة تزيد على 20 عامًا، والمدرب اللفظي لدورة «سطور». <a href="/about/">اعرف أكثر</a></p></div></main>'''
 open('dawra-lafzi/index.html', 'w', encoding='utf-8').write(page('دورة القدرات اللفظي في شهر – أ. ضياء رزق', LP,
     desc='دورة القدرات اللفظي أونلاين في شهر مع أ. ضياء رزق: 8 حصص مباشرة، 700 سؤال محلول، واجبات إلكترونية بتصحيح فوري، وحصة تجريبية مجانية. 200 ريال.'))
+API = 'https://script.google.com/macros/s/AKfycbwifTUiV2dNagkG3do0M81uVUq5ICL04gnY59Vf8lePmbPH7yiT0wzLukbuF7pbyu6N_Q/exec'
+TJS = "<script>(function(){var A='" + API + "',f=document.getElementById('tf'),m=document.getElementById('tm');if(!f)return;f.onsubmit=function(ev){ev.preventDefault();var n=f.tn.value.trim(),ph=f.tp.value.replace(/[^0-9+]/g,'');if(n.length<2||ph.length<9){m.textContent='اكتب اسمك ورقم واتساب صحيح';return}var cb='tcb'+Date.now(),s=document.createElement('script');window[cb]=function(d){if(d&&d.ok){f.style.display='none';m.textContent='تم تسجيلك ✓ بنرسل لك رابط الحصة على الواتساب قبل موعدها.'}else{m.textContent='صار خطأ، جرّب مرة ثانية أو سجّل على الواتساب.'}};s.onerror=function(){m.textContent='صار خطأ في الاتصال، سجّل على الواتساب.'};s.src=A+'?action=trial&callback='+cb+'&name='+encodeURIComponent(n)+'&phone='+encodeURIComponent(ph)+'&grade='+encodeURIComponent(f.tg.value);m.textContent='جاري التسجيل...';document.body.appendChild(s)}})()</script>"
+h = open('dawra-lafzi/index.html', encoding='utf-8').read(); open('dawra-lafzi/index.html', 'w', encoding='utf-8').write(h.replace('</body>', TJS + '</body>', 1))
+ip = 'dawra/idara/index.html'
+if os.path.exists(ip):
+    h = open(ip, encoding='utf-8').read(); open(ip, 'w', encoding='utf-8').write(h.replace('<div class="c"><h2>نتايج الطلاب</h2>', '<div class="c"><h2>المسجلين في الحصة التجريبية</h2><div id="tr" style="overflow:auto">جاري التحميل...</div></div><div class="c"><h2>نتايج الطلاب</h2>', 1))
+    open('dawra/idara.js', 'a', encoding='utf-8').write("""
+(function () {
+  var D = window.DR, o = document.getElementById('tr'), k = D && D.ls('dr_admin');
+  if (!o) return; if (!k) { o.textContent = 'اكتب مفتاح الإدارة تحت وهيظهروا.'; return; }
+  D.call({ action: 'trials', key: k }, function (d) {
+    if (!d.ok) { o.textContent = 'مفيش بيانات أو المفتاح غلط.'; return; }
+    var h = '<p>عدد المسجلين: <b>' + d.rows.length + '</b></p><table style="border-collapse:collapse;font-size:14px;min-width:100%"><tr><td><b>الاسم</b></td><td><b>الواتساب</b></td><td><b>المرحلة</b></td></tr>';
+    d.rows.forEach(function (r) { var w = String(r[2]).replace(/^0/, '966'); h += '<tr><td style="padding:6px;border-bottom:1px solid #eee">' + D.esc(r[1]) + '</td><td style="padding:6px;border-bottom:1px solid #eee"><a href="https://wa.me/' + D.esc(w) + '">' + D.esc(r[2]) + '</a></td><td style="padding:6px;border-bottom:1px solid #eee">' + D.esc(r[3]) + '</td></tr>'; });
+    o.innerHTML = h + '</table>';
+  });
+})();
+""")
 FIX = {
     'mustawa/index.html': [('مستواك عالي، والدورة هتساعدك تثبّت الدرجة وتزوّد السرعة.', 'مستواك عالي، والدورة تساعدك تثبّت درجتك وتزيد سرعتك.'),
         ('عندك أساس كويس، ومحتاج تنظيم واستراتيجيات لكل نوع، ودي بالظبط الدورة.', 'عندك أساس جيد، وتحتاج تنظيم واستراتيجية لكل نوع، وهذا بالضبط اللي تقدمه الدورة.'),
