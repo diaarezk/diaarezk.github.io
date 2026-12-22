@@ -1,0 +1,49 @@
+import random
+PJ = json.load(open('tools/portal.json', encoding='utf-8'))
+def qlist(refs):
+    out = []
+    for sec, n in refs:
+        x = Q['sections'][str(sec)][n - 1]; r = {'t': x['stem'], 'o': x['options'], 'a': x['answer']}
+        if x.get('passage'): r['p'] = [P[x['passage']]['title'], P[x['passage']]['body']]
+        out.append(r)
+    return out
+def mk(fn, t, refs):
+    open('dawra/' + fn, 'w', encoding='utf-8').write(page(t, TEST.format(t=e(t), data=json.dumps(qlist(refs), ensure_ascii=False).replace('</', '<' + chr(92) + '/')), idx=False))
+LAST = D[-1]['dt'] + 'T18:30:00Z'
+mk('qabli.html', 'الاختبار القبلي (30 سؤال)', PJ['pre'])
+mk('baadi.html', 'الاختبار البعدي (30 سؤال)', PJ['post'])
+allc = [r for s in PJ['cls'] for r in s]
+random.Random(7).shuffle(allc)
+NF = 7
+for i in range(NF):
+    mk('khitami-' + str(i + 1) + '.html', 'الاختبار الختامي ' + str(i + 1) + ' من ' + str(NF) + ' (أسئلة الحصص)', allc[i * 50:(i + 1) * 50])
+def btn(href, label, op=None):
+    return '<a class="btn" style="margin:4px 0 4px 6px"' + (' data-open="' + op + '"' if op else '') + ' href="' + href + '">' + label + '</a>'
+sess = ''
+for i, s in enumerate(D, 1):
+    sess += '<div class="c"><div class="g">الحصة ' + str(i) + ' · ' + s['d'] + ' ' + s['dt'] + ' · 8:00 – 9:30 مساءً</div><h2>' + e(s['t']) + '</h2><p style="margin:0 0 6px;color:#5b6477;font-size:15px">رابط الحصة المباشرة بيوصلك في جروب الواتساب قبلها بساعة.</p>' + btn('/dawra/' + str(i) + '.html', 'واجب الحصة ' + str(i), s['dt'] + 'T18:30:00Z') + '</div>'
+fin = ''.join(btn('/dawra/khitami-' + str(i + 1) + '.html', 'الختامي ' + str(i + 1), LAST) for i in range(NF))
+PORTAL = '''<header><h1>دورة إتقان القدرات اللفظي في شهر</h1><p>صفحتك طول الدورة. احفظها في المفضلة، وكل اختبار بيفتح في ميعاده لوحده.</p></header><main>
+<div class="c" style="border:2px solid #c9a227"><h2>ابدأ من هنا</h2><ol><li>ادخل جروب الواتساب اللي وصلك رابطه بعد الحجز (فيه روابط الحصص المباشرة).</li><li>حلّ <b>الاختبار القبلي</b> قبل أول حصة، وصوّر درجتك وابعتها في الجروب.</li><li>احضر الحصة، وبعدها بنص ساعة يفتح <b>واجبها</b> هنا.</li><li>في آخر الدورة حلّ <b>الاختبارات الختامية</b> و<b>البعدي</b>، وقارن درجتك بالقبلي.</li></ol></div>
+<div class="c"><div class="g">قبل أول حصة</div><h2>الاختبار القبلي</h2><p style="margin:0 0 6px">30 سؤال من كل الأنواع، عشان نعرف مستواك من البداية.</p>''' + btn('/dawra/qabli.html', 'ابدأ الاختبار القبلي') + '''</div>
+<h2 style="margin:18px 4px 4px">الحصص والواجبات</h2>''' + sess + '''
+<h2 style="margin:18px 4px 4px">الاختبارات الختامية</h2>
+<div class="c"><p style="margin:0 0 6px">كل أسئلة الحصص (350 سؤال) متقسّمة على 7 اختبارات، كل اختبار 50 سؤال مخلوط من كل الأنواع. تفتح بعد آخر حصة.</p>''' + fin + '''<hr style="border:0;border-top:1px solid #e3e6ee;margin:12px 0"><h2>الاختبار البعدي</h2><p style="margin:0 0 6px">30 سؤال بنفس مستوى القبلي. صوّر درجتك وابعتها في الجروب عشان نقارن.</p>''' + btn('/dawra/baadi.html', 'الاختبار البعدي', LAST) + '''</div>
+<div class="c"><h2>تدريب إضافي مجاني</h2><p style="margin:0 0 6px">لو عايز تحل أكتر بين الحصص:</p>''' + btn('/qism/', 'كل الأقسام (252 قسم بفيديو)') + btn('/masar/', 'خطة المذاكرة 30 يوم') + '''</div>
+<div class="c" style="text-align:center"><p style="margin:0 0 6px">أي سؤال أو مشكلة في رابط؟</p><a class="btn" style="background:#25d366" href="https://wa.me/966580533143">كلم أ. ضياء على الواتساب</a></div></main>
+<script>document.querySelectorAll('[data-open]').forEach(function(a){if(new Date()<new Date(a.dataset.open)){a.classList.add('off');a.textContent=a.textContent+' (يفتح في ميعاده)'}})</script>'''
+open('dawra/index.html', 'w', encoding='utf-8').write(page('صفحة طلاب دورة القدرات اللفظي', PORTAL, idx=False))
+SITE = 'https://diaarezk.github.io'
+def msg(t, b):
+    return '<div class="c"><h2>' + t + '</h2><textarea readonly style="width:100%;min-height:120px;font:inherit;font-size:15px;border:1px solid #d8dce6;border-radius:10px;padding:10px">' + b + '</textarea><button class="btn cp" style="margin-top:6px">نسخ الرسالة</button></div>'
+rows = ''.join('<tr><td>' + s['d'] + ' ' + s['dt'] + '</td><td>الحصة ' + str(i) + ': ' + e(s['t']) + '</td><td>قبلها بساعة: رابط الحصة في الجروب · بعدها: «الواجب فتح»</td></tr>' for i, s in enumerate(D, 1))
+IDARA = '''<header><h1>إدارة الدورة – للمدرب فقط</h1><p>كل اللي هيحصل في الدورة، وإنت بتعمل إيه في كل خطوة. الصفحة دي مش ظاهرة في جوجل.</p></header><main>
+<div class="c"><h2>الروابط المهمة</h2><ul><li>صفحة الحجز (للتسويق): <a href="/dawra-lafzi/">''' + SITE + '''/dawra-lafzi/</a></li><li>صفحة الطلاب (تبعتها بعد الدفع بس): <a href="/dawra/">''' + SITE + '''/dawra/</a></li><li>اختبار المستوى المجاني: <a href="/mustawa/">''' + SITE + '''/mustawa/</a></li><li>الاختبار القبلي: <a href="/dawra/qabli.html">qabli</a> · البعدي: <a href="/dawra/baadi.html">baadi</a></li></ul></div>
+<div class="c"><h2>إزاي الطالب بيمشي</h2><ol><li>يشوف الإعلان ← صفحة الحجز ← يكلمك واتساب.</li><li>تبعتله بيانات التحويل، يحوّل ويبعت صورة الإيصال.</li><li>تبعتله «رسالة الترحيب» تحت (فيها رابط الجروب وصفحة الطلاب).</li><li>يحل القبلي قبل أول حصة ويبعت درجته.</li><li>كل حصة: رابط في الجروب قبلها بساعة، وبعدها الواجب بيفتح لوحده.</li><li>بعد آخر حصة: الختامية والبعدي بيفتحوا لوحدهم، والطلاب يبعتوا درجاتهم.</li></ol><p class="g">الموقع ما بيحفظش درجات: كل الدرجات بتوصلك صور في الجروب.</p></div>
+<div class="c"><h2>تجهيزات مرة واحدة</h2><ul><li>اعمل جروب واتساب للدورة، وخلّي الإرسال للمشرفين بس وقت الحصص.</li><li>اعمل اجتماع Google Meet واحد متكرر (السبت والثلاثاء 8 م) واستخدم نفس الرابط كل الحصص.</li><li>جهّز ملفات العرض PDF على الآيباد.</li></ul></div>
+<div class="c"><h2>الجدول</h2><table style="width:100%;border-collapse:collapse;font-size:15px">''' + rows + '''<tr><td>''' + D[-1]['dt'] + '''</td><td>بعد آخر حصة</td><td>اعلن في الجروب: الختامية والبعدي فتحوا</td></tr></table></div>
+''' + msg('رسالة الترحيب بعد الدفع', 'أهلًا بيك في دورة إتقان القدرات اللفظي 🌟&#10;وصلني التحويل، مقعدك اتأكد.&#10;1) ادخل جروب الدورة: (حط رابط الجروب هنا)&#10;2) صفحتك طول الدورة (احفظها): ' + SITE + '/dawra/&#10;3) حل الاختبار القبلي قبل أول حصة وابعت صورة درجتك.&#10;أول حصة السبت 2 يناير الساعة 8 مساءً.') + msg('تذكير قبل الحصة بساعة', 'تذكير: حصة النهارده الساعة 8 مساءً ⏰&#10;رابط الحصة: (رابط Meet)&#10;جهّز ورقة وقلم. صفحة الدورة: ' + SITE + '/dawra/') + msg('بعد الحصة', 'شكرًا على حضوركم 🌟 واجب الحصة فتح دلوقتي على صفحة الدورة:&#10;' + SITE + '/dawra/&#10;حلّه وابعت صورة درجتك هنا.') + msg('بعد آخر حصة', 'مبروك خلّصتوا الدورة 🎉&#10;الاختبارات الختامية السبعة والاختبار البعدي فتحوا على صفحة الدورة:&#10;' + SITE + '/dawra/&#10;ابعتوا صورة درجة البعدي عشان نقارنها بالقبلي.') + '''</main>
+<script>document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){var t=b.previousElementSibling;t.select();try{navigator.clipboard.writeText(t.value)}catch(x){document.execCommand('copy')}b.textContent='اتنسخت ✓'}})</script>'''
+os.makedirs('dawra/idara', exist_ok=True)
+open('dawra/idara/index.html', 'w', encoding='utf-8').write(page('إدارة دورة القدرات اللفظي', IDARA, idx=False))
+print('portal built')
