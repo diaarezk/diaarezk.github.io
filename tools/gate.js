@@ -25,6 +25,19 @@
     var inp = document.getElementById('nm');
     if (inp) { inp.value = nm || ''; inp.style.display = 'none'; }
     var go = document.getElementById('go');
+    var confirmed = false;
+    document.addEventListener('change', function (ev) { var q = ev.target.closest && ev.target.closest('.q'); if (q) q.style.outline = ''; });
+    document.addEventListener('click', function (ev) {
+      if (!go || ev.target !== go || confirmed || go.dataset.sent) return;
+      var boxes = document.querySelectorAll('.q'), miss = [];
+      for (var i = 0; i < boxes.length; i++) { if (!document.querySelector('input[name=q' + i + ']:checked')) { miss.push(boxes[i]); boxes[i].style.outline = '3px solid #b33'; } }
+      if (!miss.length) return;
+      ev.stopPropagation(); ev.preventDefault(); confirmed = true;
+      var w = document.getElementById('miss');
+      if (!w) { w = document.createElement('p'); w.id = 'miss'; w.style.cssText = 'color:#b33;font-weight:700;text-align:center'; go.parentNode.insertBefore(w, go); }
+      w.textContent = 'فاضل ' + miss.length + ' سؤال ما حلّيتهمش (عليهم إطار أحمر). كمّلهم، ولو عايز تسلّم كده برضه اضغط «تسليم» تاني.';
+      miss[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, true);
     if (go) go.addEventListener('click', function () {
       if (go.dataset.sent) return;
       var boxes = document.querySelectorAll('.q'), ans = [], s = 0;
