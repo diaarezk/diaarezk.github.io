@@ -51,7 +51,7 @@ os.makedirs('dawra/idara', exist_ok=True)
 open('dawra/idara/index.html', 'w', encoding='utf-8').write(page('إدارة دورة القدرات اللفظي', IDARA, idx=False))
 import glob
 for f in glob.glob('dawra/*.html') + ['mustawa/index.html']:
-    if f.endswith('index.html'): continue
+    if f == 'dawra/index.html': continue
     h = open(f, encoding='utf-8').read()
     if 'gate.js' not in h:
         h = h.replace('</body>', '<script src="/dawra/gate.js"></script></body>')
