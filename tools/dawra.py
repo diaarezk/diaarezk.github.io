@@ -47,4 +47,4 @@ open('dawra-lafzi/index.html', 'w', encoding='utf-8').write(page('دورة ال�
 if os.path.exists('sitemap.xml'):
     sm = open('sitemap.xml', encoding='utf-8').read()
     if 'dawra-lafzi' not in sm: open('sitemap.xml', 'w', encoding='utf-8').write(sm.replace('</urlset>', '<url><loc>https://diaarezk.github.io/dawra-lafzi/</loc></url></urlset>'))
-print('dawra pages built')
+ixd = open('index.html', encoding='utf-8').read(); bi = ixd.find('>', ixd.find('<body')) + 1; BAN = '<a id="dawra-ban" href="/dawra-lafzi/" style="display:block;background:#14213d;color:#fff;text-align:center;padding:10px 12px;font:700 15px/1.6 Tahoma,Arial,sans-serif;text-decoration:none;border-bottom:3px solid #c9a227">جديد: دورة إتقان القدرات اللفظي في شهر · تبدأ 2 يناير · 10 مقاعد فقط · <span style="color:#c9a227">احجز مقعدك ←</span></a>'; ixd = ixd if 'id="dawra-ban"' in ixd else ixd[:bi] + BAN + ixd[bi:]; open('index.html', 'w', encoding='utf-8').write(ixd); print('dawra pages built')
