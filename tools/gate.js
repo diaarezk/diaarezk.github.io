@@ -16,6 +16,19 @@
   }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   window.DR = { call: call, ls: ls, esc: esc, NAMES: NAMES };
+  var go = document.getElementById('go');
+  document.addEventListener('change', function (ev) { var q = ev.target.closest && ev.target.closest('.q'); if (q) q.style.outline = ''; });
+  document.addEventListener('click', function (ev) {
+    if (!go || ev.target !== go || go.dataset.sent) return;
+    var boxes = document.querySelectorAll('.q'), miss = [];
+    for (var i = 0; i < boxes.length; i++) { if (!document.querySelector('input[name=q' + i + ']:checked')) { miss.push(boxes[i]); boxes[i].style.outline = '3px solid #b33'; } }
+    if (!miss.length) return;
+    ev.stopPropagation(); ev.preventDefault();
+    var w = document.getElementById('miss');
+    if (!w) { w = document.createElement('p'); w.id = 'miss'; w.style.cssText = 'color:#b33;font-weight:700;text-align:center'; go.parentNode.insertBefore(w, go); }
+    w.textContent = 'فاضل ' + miss.length + ' سؤال ما حلّيتهمش (عليهم إطار أحمر). لازم تحلّهم الأول وبعدين تضغط «تسليم».';
+    miss[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, true);
   var code = ls('dr_code'), nm = ls('dr_name');
   var path = location.pathname.replace(/\/index\.html$/, '/');
   var m = path.match(/\/dawra\/(qabli|baadi|khitami-(\d)|(\d))\.html$/);
@@ -24,20 +37,6 @@
     if (!code) { location.href = '/dawra/?next=' + encodeURIComponent(path); return; }
     var inp = document.getElementById('nm');
     if (inp) { inp.value = nm || ''; inp.style.display = 'none'; }
-    var go = document.getElementById('go');
-    var confirmed = false;
-    document.addEventListener('change', function (ev) { var q = ev.target.closest && ev.target.closest('.q'); if (q) q.style.outline = ''; });
-    document.addEventListener('click', function (ev) {
-      if (!go || ev.target !== go || confirmed || go.dataset.sent) return;
-      var boxes = document.querySelectorAll('.q'), miss = [];
-      for (var i = 0; i < boxes.length; i++) { if (!document.querySelector('input[name=q' + i + ']:checked')) { miss.push(boxes[i]); boxes[i].style.outline = '3px solid #b33'; } }
-      if (!miss.length) return;
-      ev.stopPropagation(); ev.preventDefault(); confirmed = true;
-      var w = document.getElementById('miss');
-      if (!w) { w = document.createElement('p'); w.id = 'miss'; w.style.cssText = 'color:#b33;font-weight:700;text-align:center'; go.parentNode.insertBefore(w, go); }
-      w.textContent = 'فاضل ' + miss.length + ' سؤال ما حلّيتهمش (عليهم إطار أحمر). كمّلهم، ولو عايز تسلّم كده برضه اضغط «تسليم» تاني.';
-      miss[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, true);
     if (go) go.addEventListener('click', function () {
       if (go.dataset.sent) return;
       var boxes = document.querySelectorAll('.q'), ans = [], s = 0;
