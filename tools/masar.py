@@ -27,4 +27,4 @@ if '/masar/' not in lp: open('dawra-lafzi/index.html', 'w', encoding='utf-8').wr
 for fp, a, b in [('index.html', '10 مقاعد فقط', 'آخر حجز 31 ديسمبر'), ('dawra-lafzi/index.html', ' · المقاعد 10 فقط', ''), ('dawra-lafzi/index.html', 'واجبات إلكترونية، ومجموعة 10 طلاب.', 'واجبات إلكترونية ومتابعة شخصية.'), ('dawra-lafzi/index.html', '<b>مجموعة صغيرة:</b> 10 طلاب بحد أقصى، والمدرب يتابع كل طالب بنفسه', '<b>متابعة شخصية:</b> المدرب يتابع كل طالب بنفسه ويصحح واجباته')]:
     t = open(fp, encoding='utf-8').read()
     if a in t: open(fp, 'w', encoding='utf-8').write(t.replace(a, b))
-print('masar built')
+print('masar built'); exec(open('tools/portal.py', encoding='utf-8').read())
