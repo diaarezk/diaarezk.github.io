@@ -42,7 +42,7 @@ FIX = {
         ('تاني وقارن درجتك', 'مرة ثانية وقارن درجتك')],
     'dawra/gate.js': [("'فاضل ' + miss.length + ' سؤال ما حلّيتهمش (عليهم إطار أحمر). لازم تحلّهم الأول وبعدين تضغط «تسليم».'", "'باقي ' + miss.length + ' سؤال ما جاوبت عليها (عليها إطار أحمر). جاوب عليها أولًا ثم اضغط «تسليم».'")],
     'mock.js': [('"فاضل "+u+" سؤال ما حلّيتهمش. لازم تحلّهم الأول قبل إنهاء الاختبار."', '"باقي "+u+" سؤال ما جاوبت عليها. جاوب عليها أولًا قبل إنهاء الاختبار."')],
-    'index.html': [('app2.js?v=4', 'app2.js?v=7'), ('فرديًا أو في مجموعات صغيرة', 'فرديًا أو في مجموعات')],
+    'index.html': [('app2.js?v=4', 'app2.js?v=8'), ('فرديًا أو في مجموعات صغيرة', 'فرديًا أو في مجموعات')],
     'app2.js': [('margin:16px 0 0;padding:18px', 'margin:16px 0 60px;padding:18px'), ('<div class="dz"><div class="dz-stats">', '<div class="dz"><a href="/dawra-lafzi/" style="display:block;margin:16px 0 60px;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(135deg,#c9a227,#e8c55a);color:#13234a;text-decoration:none;box-shadow:0 8px 24px rgba(201,162,39,.35)"><span style="display:inline-block;background:#13234a;color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px">جديد · تبدأ السبت 2 يناير</span><b style="display:block;font-size:26px;line-height:1.35;margin:8px 0 4px">دورة إتقان القدرات اللفظي في شهر</b><span style="display:block;font-size:15px">8 حصص مباشرة أونلاين مع أ. ضياء · 700 سؤال محلول · حصة تجريبية مجانية الثلاثاء 29 ديسمبر</span><span style="display:inline-block;margin-top:12px;background:#13234a;color:#fff;font-weight:700;padding:10px 18px;border-radius:12px">التفاصيل وسجّل في الحصة المجانية ←</span></a><div class="dz-stats">'), ('<h3>مجموعات صغيرة</h3><p>عدد محدود، تكلفة أقل، ومتابعة حقيقية لأخطاء كل طالب.', '<h3>دورة جماعية أونلاين</h3><p>8 حصص مباشرة بـ 200 ريال، وواجبات بتصحيح فوري ومتابعة لنتائج كل طالب.'), ('فرديًا أو في مجموعات صغيرة', 'فرديًا أو في مجموعات')],
 }
 for fp, pairs in FIX.items():
@@ -50,4 +50,4 @@ for fp, pairs in FIX.items():
     t = open(fp, encoding='utf-8').read(); o = t
     for a, b in pairs: t = t.replace(a, b)
     if t != o: open(fp, 'w', encoding='utf-8').write(t)
-print('saudi fixes applied')
+exec(open('tools/fix_card.py', encoding='utf-8').read()); print('saudi fixes applied')
