@@ -9,7 +9,7 @@ def _rep(p, pairs):
     if t != o: _wr(p, t)
 # 1) merge explanations.json into questions.json as "ex"
 _X = _j.load(open('explanations.json', encoding='utf-8')) if _o.path.exists('explanations.json') else {}; [_X.update(_j.load(open('ex/' + _f, encoding='utf-8'))) for _f in sorted(_o.listdir('ex')) if _f.endswith('.json')] if _o.path.isdir('ex') else None; _X = {_k: _v.replace('مقلوب', 'معكوس') if type(_v) == str else _v for _k, _v in _X.items()}
-_D = _j.load(open('questions.json', encoding='utf-8')); _ch = False
+_D = _j.load(open('questions.json', encoding='utf-8')); _ch = False; _ps = [_k for _k, _a2, _b2 in _X.get('!psg', []) if _a2 in _D['passages'][_k]['body'] and not _D['passages'][_k].__setitem__('body', _D['passages'][_k]['body'].replace(_a2, _b2))]; _ch = bool(_ps)
 for _n, _qs in _D['sections'].items():
     for _q in _qs:
         _v = _X.get(_n + '-' + str(_q['no'])); _a = _X.get('!ans:' + _n + '-' + str(_q['no'])); _ch = _ch or (_a is not None and _q.get('answer') != _a); _q['answer'] = _a if _a is not None else _q['answer']; _p = _X.get('!opt:' + _n + '-' + str(_q['no'])); _ch = _ch or (_p is not None and _q.get('options') != _p); _q['options'] = _p if _p is not None else _q['options']
