@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/build.py', '.github/workflows/build-pages.yml', 'questions.json', 'videos.json']
+    paths: ['tools/build.py', '.github/workflows/build-pages.yml', 'questions.json', 'videos.json', 'ex/**', 'tools/sharh.py', 'explanations.json']
 permissions:
   contents: write
 concurrency: build-pages
