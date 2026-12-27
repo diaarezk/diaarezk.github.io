@@ -35,6 +35,7 @@
   if (m) {
     var key = m[2] ? 'k' + m[2] : m[3] ? 'w' + m[3] : m[1];
     if (!code && ls('dr_admin')) return;
+    if (location.search.indexOf('h=1') > -1) return;
     if (!code) { location.href = '/dawra/?next=' + encodeURIComponent(path); return; }
     var inp = document.getElementById('nm');
     if (inp) { inp.value = nm || ''; inp.style.display = 'none'; }
