@@ -3,7 +3,7 @@ PJ = json.load(open('tools/portal.json', encoding='utf-8'))
 def qlist(refs):
     out = []
     for sec, n in refs:
-        x = Q['sections'][str(sec)][n - 1]; r = {'t': x['stem'], 'o': x['options'], 'a': x['answer']}
+        x = Q['sections'][str(sec)][n - 1]; r = {'t': x['stem'], 'o': x['options'], 'a': x['answer'], 'x': x.get('ex', ''), 'u': x.get('underlinedTokens') if x.get('contextError') else []}
         if x.get('passage'): r['p'] = [P[x['passage']]['title'], P[x['passage']]['body']]
         out.append(r)
     return out
