@@ -8,7 +8,7 @@ def _rep(p, pairs):
         if mark not in t: t = t.replace(a, b)
     if t != o: _wr(p, t)
 # 1) merge explanations.json into questions.json as "ex"
-_X = _j.load(open('explanations.json', encoding='utf-8')) if _o.path.exists('explanations.json') else {}; [_X.update(_j.load(open('ex/' + _f, encoding='utf-8'))) for _f in sorted(_o.listdir('ex')) if _f.endswith('.json')] if _o.path.isdir('ex') else None
+_X = _j.load(open('explanations.json', encoding='utf-8')) if _o.path.exists('explanations.json') else {}; [_X.update(_j.load(open('ex/' + _f, encoding='utf-8'))) for _f in sorted(_o.listdir('ex')) if _f.endswith('.json')] if _o.path.isdir('ex') else None; _X = {_k: _v.replace('مقلوب', 'معكوس') if type(_v) == str else _v for _k, _v in _X.items()}
 _D = _j.load(open('questions.json', encoding='utf-8')); _ch = False
 for _n, _qs in _D['sections'].items():
     for _q in _qs:
