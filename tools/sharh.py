@@ -15,6 +15,7 @@ for _n, _qs in _D['sections'].items():
         _v = _X.get(_n + '-' + str(_q['no'])); _a = _X.get('!ans:' + _n + '-' + str(_q['no'])); _ch = _ch or (_a is not None and _q.get('answer') != _a); _q['answer'] = _a if _a is not None else _q['answer']; _p = _X.get('!opt:' + _n + '-' + str(_q['no'])); _ch = _ch or (_p is not None and _q.get('options') != _p); _q['options'] = _p if _p is not None else _q['options']
         if _q.get('ex') != _v: _ch = True; (_q.__setitem__('ex', _v) if _v else _q.pop('ex', None))
 if _ch: _wr('questions.json', _j.dumps(_D, ensure_ascii=False, separators=(',', ':')))
+exec(open('tools/ctxfix.py', encoding='utf-8').read())
 # 2) new explanation videos (sections 201-230)
 _V = _j.load(open('videos.json', encoding='utf-8')); _vc = False
 for _a, _id in ((201, '1JZyJrAZOHHEN7CEduXEv3qeUUoq7Z6-b'), (211, '1Z6I-HVmIHtCjhWUPvpVUPS_0X_YaFL4-'), (221, '1_vylpvlVoASVo33ZvrJ0PheqnEq-rPrR')):
