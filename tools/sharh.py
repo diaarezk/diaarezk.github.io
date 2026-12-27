@@ -13,7 +13,7 @@ _D = _j.load(open('questions.json', encoding='utf-8')); _ch = False
 for _n, _qs in _D['sections'].items():
     for _q in _qs:
         _v = _X.get(_n + '-' + str(_q['no']))
-        if _v and _q.get('ex') != _v: _q['ex'] = _v; _ch = True
+        if _q.get('ex') != _v: _ch = True; (_q.__setitem__('ex', _v) if _v else _q.pop('ex', None))
 if _ch: _wr('questions.json', _j.dumps(_D, ensure_ascii=False, separators=(',', ':')))
 # 2) new explanation videos (sections 201-230)
 _V = _j.load(open('videos.json', encoding='utf-8')); _vc = False
