@@ -12,7 +12,7 @@ _X = _j.load(open('explanations.json', encoding='utf-8')) if _o.path.exists('exp
 _D = _j.load(open('questions.json', encoding='utf-8')); _ch = False
 for _n, _qs in _D['sections'].items():
     for _q in _qs:
-        _v = _X.get(_n + '-' + str(_q['no'])); _a = _X.get('!ans:' + _n + '-' + str(_q['no'])); _ch = _ch or (_a is not None and _q.get('answer') != _a); _q['answer'] = _a if _a is not None else _q['answer']
+        _v = _X.get(_n + '-' + str(_q['no'])); _a = _X.get('!ans:' + _n + '-' + str(_q['no'])); _ch = _ch or (_a is not None and _q.get('answer') != _a); _q['answer'] = _a if _a is not None else _q['answer']; _p = _X.get('!opt:' + _n + '-' + str(_q['no'])); _ch = _ch or (_p is not None and _q.get('options') != _p); _q['options'] = _p if _p is not None else _q['options']
         if _q.get('ex') != _v: _ch = True; (_q.__setitem__('ex', _v) if _v else _q.pop('ex', None))
 if _ch: _wr('questions.json', _j.dumps(_D, ensure_ascii=False, separators=(',', ':')))
 # 2) new explanation videos (sections 201-230)
