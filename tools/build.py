@@ -1,5 +1,5 @@
 # Builds static, Google-readable pages for every section and passage.
-import json, os, re, html, datetime, urllib.parse
+import json, os, re, html, datetime, urllib.parse; exec(open("tools/sharh.py", encoding="utf-8").read())
 B = "https://diaarezk.github.io"
 WA = "https://wa.me/966580533143?text=" + urllib.parse.quote("السلام عليكم أستاذ ضياء، أرغب في معرفة تفاصيل حصص القدرات اللفظي.")
 D = json.load(open("questions.json", encoding="utf-8"))
@@ -37,7 +37,7 @@ def stem_html(q):
     u = q.get("underlinedTokens")
     if u:
         w = st.split(" ")
-        st = " ".join("<u>" + e(x) + "</u>" if i in u else e(x) for i, x in enumerate(w))
+        st = " ".join('<u style="color:#dc2626;font-weight:800">' + e(x) + "</u>" if i in u else e(x) for i, x in enumerate(w))
         return st
     return e(st)
 
@@ -48,7 +48,7 @@ def qhtml(q, n):
     nt = '<p class="nt">' + e(q["note"]) + "</p>" if q.get("note") else ""
     lab = '<span class="ty">' + TN[typ(q)] + "</span>"
     return ('<article class="q" id="q' + str(q["no"]) + '"><h3>سؤال ' + str(q["no"]) + " " + lab + '</h3><p class="st">' + stem_html(q) +
-            '</p><ol class="op">' + o + '</ol><details><summary>إظهار الإجابة</summary><p class="an">الإجابة الصحيحة: <b>' + ans + "</b></p>" + nt +
+            '</p><ol class="op">' + o + '</ol><details><summary>إظهار الإجابة</summary><p class="an">الإجابة الصحيحة: <b>' + ans + "</b></p>" + nt + ex_html(q) +
             '<a class="lk" href="/#s' + n + "-" + str(q["no"]) + '">حلّه تفاعليًا ←</a></details></article>')
 
 def page(path, title, desc, crumbs, body):
