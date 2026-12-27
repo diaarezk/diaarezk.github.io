@@ -40,3 +40,5 @@
     o.innerHTML = h + '</table>';
   });
 })();
+
+(function () { var L = [['qabli', 'القبلي'], ['baadi', 'البعدي']]; for (var i = 1; i <= 8; i++) L.push([i, 'واجب ' + i]); for (var j = 1; j <= 7; j++) L.push(['khitami-' + j, 'ختامي ' + j]); var h = '<div class="c"><h2>اختباراتي – تفتح لك في أي وقت</h2><p style="margin:0 0 8px">بتفتح من غير كود على الجهاز اللي كتبت فيه مفتاح الإدارة. ولطالب خصوصي: ابعتله رابط الاختبار مع كوده.</p>' + L.map(function (x) { return '<a class="btn" style="margin:4px" href="/dawra/' + x[0] + '.html">' + x[1] + '</a>'; }).join('') + '</div>'; var c = document.querySelector('.c'); if (c) c.insertAdjacentHTML('beforebegin', h); })();
