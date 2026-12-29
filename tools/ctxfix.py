@@ -1,5 +1,7 @@
 # Sahla: detect unflagged context-error questions, flag them and mark their words red.
 import json as _cj, re as _cr
+_SD = _cj.load(open('questions.json', encoding='utf-8')); _sl = [_sq.__setitem__('stem', _X['!stem:' + _sk + '-' + str(_sq['no'])]) for _sk, _sqs in _SD['sections'].items() for _sq in _sqs if _X.get('!stem:' + _sk + '-' + str(_sq['no'])) not in (None, _sq['stem'])]; _sl and open('questions.json', 'w', encoding='utf-8').write(_cj.dumps(_SD, ensure_ascii=False, separators=(',', ':')))
+_VV = _cj.load(open('videos.json', encoding='utf-8')); _vl = [_VV.__setitem__(str(_s), {'driveFileId': _i, 'viewUrl': 'https://drive.google.com/file/d/' + _i + '/view', 'videoCoversSections': [_a, _b], 'startMinute': None}) for _a, _b, _i in ((231, 240, '1IUs2wlHoh3d81wfvPXPt4roCw97Ee7cV'), (241, 252, '1r63LHibq_UGQ_kOtQr9iZeFzX3eK2WMp')) for _s in range(_a, _b + 1) if str(_s) not in _VV]; _vl and open('videos.json', 'w', encoding='utf-8').write(_cj.dumps(dict(sorted(_VV.items(), key=lambda k: int(k[0]))), ensure_ascii=False, indent=1))
 def _cn(s):
     s = _cr.sub(r'\(.*?\)', ' ', s)
     s = _cr.sub(r'\b(الأولى|الاولى|الثانية|الثانيه)\b', ' ', s)
