@@ -50,4 +50,4 @@ for fp, pairs in FIX.items():
     t = open(fp, encoding='utf-8').read(); o = t
     for a, b in pairs: t = t.replace(a, b)
     if t != o: open(fp, 'w', encoding='utf-8').write(t)
-exec(open('tools/fix_card.py', encoding='utf-8').read()); print('saudi fixes applied')
+exec(open('tools/fix_card.py', encoding='utf-8').read()); print('saudi fixes applied'); exec(open('tools/wait.py', encoding='utf-8').read())
